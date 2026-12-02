@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* Cloud theme tokens (PLAN.md section 3).
+   Light = day sky, dark = night sky. Dark follows the system unless the
+   visitor picks a theme, which sets <html data-theme="light|dark">. */
+:root {
+  --bg: #EAF3F9;
+  --sky-top: #C9EBF9;
+  --surface: #FFFFFF;
+  --sky: #87CEEB;
+  --sky-soft: #DCF0FA;
+  --cloud: #FFFFFF;
+  --cloud-shade: #E6F4FB;
+  --accent: #0A6A96;
+  --on-accent: #FFFFFF;
+  --ink: #0C2438;
+  --muted: #4A6479;
+  --blush: #FFD6E0;
+  --line: #D3E8F3;
+  --kumo: #FFFFFF;
+  --star-opacity: 0;
+  --soft-shadow: 0 1px 2px rgba(12, 36, 56, 0.06), 0 6px 20px rgba(10, 106, 150, 0.10);
+  /* Tech type colours: text (fg) on tint (bg); each pair ≥ 4.5:1 */
+  --t-lang-fg: #5B3CC4; --t-lang-bg: #EEE9FE;
+  --t-framework-fg: #0A6A96; --t-framework-bg: #DCF0FA;
+  --t-data-fg: #855600; --t-data-bg: #FDF1DC;
+  --t-api-fg: #A3305F; --t-api-bg: #FCE7F0;
+  --t-devops-fg: #1C744A; --t-devops-bg: #DDF5EA;
+  --t-test-fg: #A63C17; --t-test-bg: #FDE9E2;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08192A;
+    --sky-top: #0B2742;
+    --surface: #0F2840;
+    --sky-soft: #12344F;
+    --cloud: #1A3B58;
+    --cloud-shade: #143150;
+    --accent: #87CEEB;
+    --on-accent: #08192A;
+    --ink: #E7F4FB;
+    --muted: #9DB8CC;
+    --blush: #5A2B3C;
+    --line: #1C4262;
+    --kumo: #E7F4FB;
+    --star-opacity: 1;
+    --soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --t-lang-fg: #C4B5FD; --t-lang-bg: rgba(167, 139, 250, 0.16);
+    --t-framework-fg: #87CEEB; --t-framework-bg: rgba(135, 206, 235, 0.16);
+    --t-data-fg: #FCD34D; --t-data-bg: rgba(251, 191, 36, 0.14);
+    --t-api-fg: #F9A8D4; --t-api-bg: rgba(244, 114, 182, 0.15);
+    --t-devops-fg: #6EE7B7; --t-devops-bg: rgba(52, 211, 153, 0.14);
+    --t-test-fg: #FDBA74; --t-test-bg: rgba(251, 146, 60, 0.15);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #08192A;
+  --sky-top: #0B2742;
+  --surface: #0F2840;
+  --sky-soft: #12344F;
+  --cloud: #1A3B58;
+  --cloud-shade: #143150;
+  --accent: #87CEEB;
+  --on-accent: #08192A;
+  --ink: #E7F4FB;
+  --muted: #9DB8CC;
+  --blush: #5A2B3C;
+  --line: #1C4262;
+  --kumo: #E7F4FB;
+  --star-opacity: 1;
+  --soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --t-lang-fg: #C4B5FD; --t-lang-bg: rgba(167, 139, 250, 0.16);
+  --t-framework-fg: #87CEEB; --t-framework-bg: rgba(135, 206, 235, 0.16);
+  --t-data-fg: #FCD34D; --t-data-bg: rgba(251, 191, 36, 0.14);
+  --t-api-fg: #F9A8D4; --t-api-bg: rgba(244, 114, 182, 0.15);
+  --t-devops-fg: #6EE7B7; --t-devops-bg: rgba(52, 211, 153, 0.14);
+  --t-test-fg: #FDBA74; --t-test-bg: rgba(251, 146, 60, 0.15);
+  color-scheme: dark;
+}
+
+/* Expose tokens to Tailwind: bg-surface, text-muted, border-line, etc. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sky-top: var(--sky-top);
+  --color-surface: var(--surface);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-cloud: var(--cloud);
+  --color-cloud-shade: var(--cloud-shade);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-blush: var(--blush);
+  --color-line: var(--line);
+
+  --font-display: "Fredoka Variable", "Nunito", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
+
+  /* lg = 980px, where Float switches to the sticky sidebar (PLAN.md) */
+  --breakpoint-lg: 61.25rem;
+
+  --radius-card: 24px;
+  --radius-tile: 18px;
+  --shadow-soft: var(--soft-shadow);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keyboard focus: outline + soft halo, following each element's own corners.
+   Elements focused by script (tabindex="-1": the page wrapper after "back to
+   top", a section after a side-menu click) get no ring. */
+:focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--sky-soft);
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Tech lookup: the card a result links to gets a short sky glow. */
+.lookup-target {
+  scroll-margin-top: 72px; /* clears the top bar */
+}
+.lookup-target:target {
+  animation: lookup-flash 1.8s ease-out;
+}
+@keyframes lookup-flash {
+  0%, 30% { box-shadow: 0 0 0 4px var(--sky); background-color: var(--sky-soft); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+
+/* Tech tags coloured by type (see lib/tech.ts). The faint outline in the
+   tag's own colour keeps light tints visible on the sky gradient. */
+[data-tech] { color: var(--muted); background: var(--surface); border-color: var(--line); }
+[data-tech="lang"] { color: var(--t-lang-fg); background: var(--t-lang-bg); border-color: color-mix(in srgb, var(--t-lang-fg) 28%, transparent); }
+[data-tech="framework"] { color: var(--t-framework-fg); background: var(--t-framework-bg); border-color: color-mix(in srgb, var(--t-framework-fg) 28%, transparent); }
+[data-tech="data"] { color: var(--t-data-fg); background: var(--t-data-bg); border-color: color-mix(in srgb, var(--t-data-fg) 28%, transparent); }
+[data-tech="api"] { color: var(--t-api-fg); background: var(--t-api-bg); border-color: color-mix(in srgb, var(--t-api-fg) 28%, transparent); }
+[data-tech="devops"] { color: var(--t-devops-fg); background: var(--t-devops-bg); border-color: color-mix(in srgb, var(--t-devops-fg) 28%, transparent); }
+[data-tech="test"] { color: var(--t-test-fg); background: var(--t-test-bg); border-color: color-mix(in srgb, var(--t-test-fg) 28%, transparent); }
+
+/* ---------- Hero sky (Phase 3) ---------- */
+@keyframes cloud-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-36px); }
+}
+.cloud-drift { animation: cloud-drift 70s ease-in-out infinite alternate; will-change: transform; }
+.cloud-drift-slow { animation: cloud-drift 110s ease-in-out infinite alternate-reverse; will-change: transform; }
+
+/* Night sky: ~20 tiny stars drawn with gradients; 4 of them twinkle. */
+.sky-stars {
+  opacity: var(--star-opacity);
+  transition: opacity 0.4s;
+  background-image:
+    radial-gradient(1.5px 1.5px at 6% 14%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 12% 42%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 18% 8%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 24% 30%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 31% 12%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 37% 52%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(2px 2px at 44% 6%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 50% 26%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 57% 10%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 63% 38%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 69% 16%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 46%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 82% 8%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 30%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 18%, #E7F4FB 50%, transparent 51%),
+    radial-gradient(1px 1px at 97% 50%, #E7F4FB 50%, transparent 51%);
+}
+.sky-stars::before,
+.sky-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+/* Twinkle only at night; in light mode the stars are hidden, so no work. */
+:root[data-theme="dark"] .sky-stars::before,
+:root[data-theme="dark"] .sky-stars::after {
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sky-stars::before,
+  :root:not([data-theme="light"]) .sky-stars::after {
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+}
+.sky-stars::before {
+  background-image:
+    radial-gradient(2px 2px at 15% 22%, #FFFFFF 50%, transparent 51%),
+    radial-gradient(2px 2px at 71% 28%, #FFFFFF 50%, transparent 51%);
+}
+.sky-stars::after {
+  animation-delay: 2s;
+  background-image:
+    radial-gradient(2px 2px at 40% 18%, #FFFFFF 50%, transparent 51%),
+    radial-gradient(2px 2px at 90% 40%, #FFFFFF 50%, transparent 51%);
+}
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+/* Copy-email burst: 3 tiny clouds + 3 sparkles fly out and fade (600ms). */
+.copy-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  animation: copy-burst 600ms ease-out forwards;
+}
+.copy-burst-0, .copy-burst-2, .copy-burst-4 {
+  width: 16px; height: 9px; margin: -4px 0 0 -8px;
+  border-radius: 999px;
+  background: var(--sky);
+  box-shadow: 4px -3px 0 -1px var(--sky);
+}
+.copy-burst-1, .copy-burst-3, .copy-burst-5 {
+  width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  background: var(--blush);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.copy-burst-0 { --dx: -70px; --dy: -34px; }
+.copy-burst-1 { --dx: -40px; --dy: -46px; }
+.copy-burst-2 { --dx: 4px;   --dy: -52px; }
+.copy-burst-3 { --dx: 42px;  --dy: -44px; }
+.copy-burst-4 { --dx: 72px;  --dy: -30px; }
+.copy-burst-5 { --dx: -6px;  --dy: -26px; }
+@keyframes copy-burst {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
+}
+
