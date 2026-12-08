@@ -166,7 +166,7 @@ One-time setup:
 2. In the GitHub repository, open **Settings → Secrets and variables → Actions** and add `VERCEL_TOKEN` (the token), `VERCEL_ORG_ID` (`orgId` from `.vercel/project.json`) and `VERCEL_PROJECT_ID` (`projectId` from `.vercel/project.json`). `.vercel/` comes from running `vercel link` locally.
 3. If the Vercel project is also connected to this repository through Vercel's Git integration, turn that off (**Project → Settings → Git → Disconnect**) so each push doesn't deploy twice.
 
-`VERCEL_PROJECT_PRODUCTION_URL` is picked up automatically in `lib/site.ts` for canonical URLs, `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`. If attaching a custom domain, set `NEXT_PUBLIC_SITE_URL` in Vercel environment variables and redeploy.
+The workflow builds on GitHub, so it sets `NEXT_PUBLIC_SITE_URL` (default `https://betty-personal.vercel.app`) for canonical URLs, `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`. When adding a custom domain, set a repository variable `SITE_URL` (**Settings → Secrets and variables → Actions → Variables**) to the new address and re-run the workflow.
 
 Post-deploy checks:
 - `https://<your-site>/sitemap.xml` includes `/` and every `/projects/<slug>`.
