@@ -153,10 +153,20 @@ All copy, links, and section data live in `lib/site.ts`:
 
 ## Deploying to Vercel
 
-1. Push this repository to GitHub.
-2. On [vercel.com](https://vercel.com), choose **Add New → Project**, import the GitHub repository, keep the Next.js defaults, and click **Deploy**.
-3. `VERCEL_PROJECT_PRODUCTION_URL` is picked up automatically in `lib/site.ts` for canonical URLs, `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`. If attaching a custom domain, set `NEXT_PUBLIC_SITE_URL` in Vercel environment variables and redeploy.
-4. Pushing to `main` triggers automatic redeployments.
+Deploys run from GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) with the Vercel CLI:
+
+| Trigger | Result |
+| --- | --- |
+| Push to `main` | Production deployment |
+| Pull request | Preview deployment (URL in the job summary) |
+| **Actions → Deploy to Vercel → Run workflow** | Production deployment of the chosen branch |
+
+One-time setup:
+1. Create a token at [vercel.com/account/tokens](https://vercel.com/account/tokens).
+2. In the GitHub repository, open **Settings → Secrets and variables → Actions** and add `VERCEL_TOKEN` (the token), `VERCEL_ORG_ID` (`orgId` from `.vercel/project.json`) and `VERCEL_PROJECT_ID` (`projectId` from `.vercel/project.json`). `.vercel/` comes from running `vercel link` locally.
+3. If the Vercel project is also connected to this repository through Vercel's Git integration, turn that off (**Project → Settings → Git → Disconnect**) so each push doesn't deploy twice.
+
+`VERCEL_PROJECT_PRODUCTION_URL` is picked up automatically in `lib/site.ts` for canonical URLs, `/sitemap.xml`, `/robots.txt`, and `/opengraph-image`. If attaching a custom domain, set `NEXT_PUBLIC_SITE_URL` in Vercel environment variables and redeploy.
 
 Post-deploy checks:
 - `https://<your-site>/sitemap.xml` includes `/` and every `/projects/<slug>`.
