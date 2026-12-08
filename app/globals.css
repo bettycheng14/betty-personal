@@ -17,7 +17,6 @@
   --muted: #4A6479;
   --blush: #FFD6E0;
   --line: #D3E8F3;
-  --kumo: #FFFFFF;
   --star-opacity: 0;
   --soft-shadow: 0 1px 2px rgba(12, 36, 56, 0.06), 0 6px 20px rgba(10, 106, 150, 0.10);
   /* Tech type colours: text (fg) on tint (bg); each pair ≥ 4.5:1 */
@@ -44,7 +43,6 @@
     --muted: #9DB8CC;
     --blush: #5A2B3C;
     --line: #1C4262;
-    --kumo: #E7F4FB;
     --star-opacity: 1;
     --soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
     --t-lang-fg: #C4B5FD; --t-lang-bg: rgba(167, 139, 250, 0.16);
@@ -70,7 +68,6 @@
   --muted: #9DB8CC;
   --blush: #5A2B3C;
   --line: #1C4262;
-  --kumo: #E7F4FB;
   --star-opacity: 1;
   --soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
   --t-lang-fg: #C4B5FD; --t-lang-bg: rgba(167, 139, 250, 0.16);
@@ -105,7 +102,6 @@
   /* lg = 980px, where Float switches to the sticky sidebar (PLAN.md) */
   --breakpoint-lg: 61.25rem;
 
-  --radius-card: 24px;
   --radius-tile: 18px;
   --shadow-soft: var(--soft-shadow);
 }

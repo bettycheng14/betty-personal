@@ -56,16 +56,14 @@ export function TypeIcon({ type, className = "size-3.5" }: { type: TechType; cla
 }
 
 /** A tech tag coloured and iconed by its type (lib/tech.ts). Unknown tags stay neutral. */
-export default function TechChip({ name, size = "sm", icon = true }: { name: string; size?: "sm" | "md"; icon?: boolean }) {
+export default function TechChip({ name, icon = true }: { name: string; icon?: boolean }) {
   const type = typeOf(name);
   return (
     <li
       data-tech={type ?? "none"}
-      className={`inline-flex items-center gap-1 rounded-full border font-mono ${
-        size === "md" ? "px-2.5 py-1 text-[13px]" : "px-2 py-0.5 text-xs"
-      }`}
+      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs"
     >
-      {type && icon && <TypeIcon type={type} className={size === "md" ? "size-3.5" : "size-3"} />}
+      {type && icon && <TypeIcon type={type} className="size-3" />}
       {name}
     </li>
   );

@@ -19,9 +19,6 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
-      // Static mock-ups, not part of the Next app
-      "legacy/**",
-      "preview/**",
     ],
   },
 ];

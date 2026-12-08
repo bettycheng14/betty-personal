@@ -1,6 +1,6 @@
-# Betty Cheng · Portfolio
+# Portfolio
 
-Personal portfolio website for **Betty Cheng (Yuen Yi Cheng)** — built with **Next.js 15** (App Router, Turbopack), **React 19**, **TypeScript**, and **Tailwind CSS 4**. Fully static, light/dark themed, and ready for zero-config deployment on Vercel.
+Personal portfolio website built with **Next.js 15** (App Router, Turbopack), **React 19**, **TypeScript**, and **Tailwind CSS 4**. Fully static, light/dark themed, and ready for zero-config deployment on Vercel.
 
 ---
 
@@ -73,8 +73,6 @@ components/           UI and interactive client components
 content/projects/     Markdown project write-ups (one file per /projects/[slug])
 lib/                  Site copy, tech lookup engine, tag typing, Markdown parser, project loader
 public/               Static public assets (e.g. optional résumé PDF)
-preview/              Standalone sky/cloud prototype assets
-legacy/               Local résumé PDF (gitignored)
 PLAN.md               Design decisions and implementation history
 ```
 

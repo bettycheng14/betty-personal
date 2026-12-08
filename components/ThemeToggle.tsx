@@ -17,7 +17,7 @@ function current(): Theme {
  * before first paint by the script in app/layout.tsx. Several toggles on the
  * page stay in sync through a "themechange" event.
  */
-export default function ThemeToggle({ className = "", tabIndex }: { className?: string; tabIndex?: number }) {
+export default function ThemeToggle({ className = "" }: { className?: string }) {
   const [theme, setTheme] = useState<Theme | null>(null); // null until mounted
 
   useEffect(() => {
@@ -48,7 +48,6 @@ export default function ThemeToggle({ className = "", tabIndex }: { className?: 
     <button
       type="button"
       onClick={toggle}
-      tabIndex={tabIndex}
       aria-label={label}
       title={label}
       className={`grid size-9 shrink-0 place-items-center rounded-full border-[1.5px] border-line bg-surface text-ink transition-colors hover:border-accent hover:text-accent ${className}`}

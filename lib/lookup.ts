@@ -21,7 +21,7 @@ export type Hit = { source: Source; evidence: string };
 /** `terms` are matched in text; `aliases` are other names people type for the same topic. */
 export type Topic = { label: string; terms: string[]; aliases?: string[] };
 
-export type Result = { label: string; terms: string[]; commercial: Hit[]; deakin: Hit[] };
+type Result = { label: string; terms: string[]; commercial: Hit[]; deakin: Hit[] };
 
 function slugify(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -57,7 +57,7 @@ export function termsRegex(terms: string[], flags = "i") {
  * A topic label or alias → that whole topic (e.g. "k8s" → Kubernetes).
  * Any other word searches for itself, so "GraphQL" stays GraphQL.
  */
-export function resolve(query: string, topics: Topic[]): Topic | null {
+function resolve(query: string, topics: Topic[]): Topic | null {
   const q = query.trim().toLowerCase();
   if (!q) return null;
   const topic = topics.find((t) => t.label.toLowerCase() === q || t.aliases?.includes(q));

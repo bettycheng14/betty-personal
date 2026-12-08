@@ -8,7 +8,7 @@ import { stack } from "./site";
 
 export type TechType = "lang" | "framework" | "data" | "api" | "devops" | "test";
 
-export const techTypes: { id: TechType; label: string; row: string }[] = [
+const techTypes: { id: TechType; label: string; row: string }[] = [
   { id: "lang", label: "Languages", row: "Languages" },
   { id: "framework", label: "Frameworks", row: "Frameworks" },
   { id: "data", label: "Data", row: "Data" },

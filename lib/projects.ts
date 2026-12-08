@@ -17,7 +17,7 @@ export type Project = {
   summary: string;
   stack: string[];
   links: ProjectLink[];
-  /** Raw Markdown body, rendered on /projects/[slug] in a later phase. */
+  /** Raw Markdown body, rendered on /projects/[slug]. */
   body: string;
 };
 

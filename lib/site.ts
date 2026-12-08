@@ -8,8 +8,6 @@
  * - Only facts Betty has confirmed. Leave a TODO where something is missing.
  */
 
-export type Where = "commercial" | "deakin";
-
 /**
  * Public address, used by metadata, sitemap and robots.
  * Order: NEXT_PUBLIC_SITE_URL (set this for a custom domain) → Vercel's
@@ -42,7 +40,6 @@ export const profile = {
   role: "Full-stack developer",
   location: "Melbourne",
   availability: "Open to full-time, graduate and internship roles",
-  lookingFor: ["Full-time", "Graduate programs", "Internships"],
   pitch: [
     { text: "4+ years", strong: true },
     { text: " building business systems in Hong Kong, across " },
@@ -69,7 +66,7 @@ export const links = {
   resume: null as string | null,
 } as const;
 
-export const nav = [
+const nav = [
   { id: "highlights", label: "Highlights" },
   { id: "experience", label: "Experience" },
   { id: "deakin", label: "Academic projects" },
